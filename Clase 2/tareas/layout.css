@@ -1,0 +1,87 @@
+/* Reseteo básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+/* ENCABEZADO */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background-color: #0056b3;
+    color: white;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    display: flex;
+    min-height: calc(100vh - 120px); /* ocupa todo el alto menos header + footer */
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 200px;
+    background-color: #1e1e1e;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    display: block;
+    padding: 10px 0;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    color: #00aaff;
+}
+
+/* CONTENIDO PRINCIPAL */
+.content {
+    flex: 1;
+    padding: 25px;
+    background: white;
+}
+
+.content img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+    background-color: #0056b3;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* RESPONSIVE — Para pantallas pequeñas */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
