@@ -3,50 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Layout Flexbox</title>
+    <title>CRM de Clientes</title>
     <link rel="stylesheet" href="layout.css">
 </head>
 <body>
-
-    <!-- ENCABEZADO -->
     <header class="header">
-        <img src="https://ibo.pe/blog/wp-content/uploads/2019/09/C%C3%B3mo-elegir-los-tipos-de-logos-para-tu-empresa-isotipo.jpg" alt="Logo" class="logo">
-        <h1>Mi Página con Flexbox</h1>
+        <div>
+            <p class="eyebrow">Gestión comercial</p>
+            <h1>Mini CRM de Clientes</h1>
+        </div>
+        <p id="totalClientes" class="badge">0 clientes</p>
     </header>
 
-    <!-- CONTENEDOR PRINCIPAL -->
-    <div class="container">
+    <main class="container">
+        <section class="panel form-panel">
+            <h2>Agregar / editar cliente</h2>
+            <form id="clienteForm" class="cliente-form">
+                <input type="hidden" id="clienteId">
 
-        <!-- BARRA LATERAL -->
-        <aside class="sidebar">
-            <nav>
-                <ul>
-                    <li><a href="#">Inicio</a></li>
-                    <li><a href="#">Servicios</a></li>
-                    <li><a href="#">Galería</a></li>
-                    <li><a href="#">Contacto</a></li>
-                </ul>
-            </nav>
-        </aside>
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" placeholder="Ej: Laura López" required>
 
-        <!-- ÁREA PRINCIPAL -->
-        <main class="content">
-            <h2>Contenido principal</h2>
-            <p>
-                Lo hermoso que son los Castillo. de la epoca antigua aqui puedes ver un ejemplo.
-            </p>
-            
-            <br/br>
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" placeholder="Ej: Acme S.A." required>
 
-            <img src="https://cdn.pixabay.com/photo/2025/11/05/20/57/monastery-9939590_1280.jpg" alt="Imagen ejemplo">
-        </main>
+                <label for="correo">Correo</label>
+                <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
 
-    </div>
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" placeholder="+51 999 999 999" required>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="footer">
-        <p>© 2025 - Todos los derechos reservados</p>
-    </footer>
+                <label for="estado">Estado</label>
+                <select id="estado" required>
+                    <option value="Prospecto">Prospecto</option>
+                    <option value="Contactado">Contactado</option>
+                    <option value="Negociación">Negociación</option>
+                    <option value="Cliente">Cliente</option>
+                </select>
 
+                <button type="submit" id="submitBtn">Guardar cliente</button>
+                <button type="button" id="cancelarBtn" class="secondary" hidden>Cancelar edición</button>
+            </form>
+        </section>
+
+        <section class="panel list-panel">
+            <div class="list-header">
+                <h2>Clientes registrados</h2>
+                <input type="search" id="buscador" placeholder="Buscar por nombre o empresa">
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Empresa</th>
+                            <th>Contacto</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientesBody">
+                        <tr>
+                            <td colspan="5" class="empty">Aún no hay clientes registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <template id="filaClienteTemplate">
+        <tr>
+            <td data-col="nombre"></td>
+            <td data-col="empresa"></td>
+            <td data-col="contacto"></td>
+            <td data-col="estado"></td>
+            <td class="actions">
+                <button class="edit">Editar</button>
+                <button class="danger">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+
+    <script src="app.js"></script>
 </body>
 </html>
